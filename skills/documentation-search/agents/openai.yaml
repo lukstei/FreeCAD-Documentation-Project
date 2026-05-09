@@ -1,0 +1,4 @@
+interface:
+  display_name: "Documentation Search"
+  short_description: "Search local documentation files"
+  default_prompt: "Use $documentation-search to find relevant FreeCAD documentation pages for a topic."
