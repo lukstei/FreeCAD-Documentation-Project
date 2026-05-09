@@ -20,7 +20,7 @@ Prefer tools in this order:
 Use the bundled script when ranking likely documentation pages is useful:
 
 ```bash
-python3 /Users/Lukas.Steinbrecher/.codex/skills/documentation-search/scripts/search_docs.py "query terms" --root .
+python3 skills/documentation-search/scripts/search_docs.py "query terms" --root wiki
 ```
 
 The script ranks filename/path hits first, then content hits. It searches text-like documentation files and skips hidden/build/cache directories.
@@ -28,8 +28,9 @@ The script ranks filename/path hits first, then content hits. It searches text-l
 Useful options:
 
 ```bash
-python3 /Users/Lukas.Steinbrecher/.codex/skills/documentation-search/scripts/search_docs.py "navigation cube" --root . --limit 10
-python3 /Users/Lukas.Steinbrecher/.codex/skills/documentation-search/scripts/search_docs.py "Draft Snap" --root . --json
+python3 skills/documentation-search/scripts/search_docs.py "navigation cube" --root wiki --limit 10
+python3 skills/documentation-search/scripts/search_docs.py "Draft Snap" --root wiki --json
+python3 ../skills/documentation-search/scripts/search_docs.py "navigation cube" --root . --limit 10
 ```
 
 ## Manual Workflow
