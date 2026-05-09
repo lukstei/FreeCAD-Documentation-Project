@@ -1,0 +1,188 @@
+<languages/>
+{{UnfinishedDocu{{#translation:}}}}
+
+{{VeryImportantMessage|Diese Seite muss für die FreeCAD-Version 1.1 aktualisiert werden.}}
+
+{{Docnav/de
+|[[PartDesign_AdditiveWedge/de|Additives Prisma]]
+|[[PartDesign_Hole/de|Bohrung]]
+|[[PartDesign_Workbench/de|PartDesign]]
+|IconL=PartDesign_AdditiveWedge.svg
+|IconR=PartDesign_Hole.svg
+|IconC=Workbench_PartDesign.svg
+}}
+
+{{GuiCommand/de
+|Name=PartDesign Pocket
+|Name/de=PartDesign Vertiefung
+|MenuLocation=PartDesign → Abziehende Formelemente → Vertiefung
+|Workbenches=[[PartDesign_Workbench/de|PartDesign]]
+|SeeAlso=[[PartDesign_Pad/de|PartDesign Aufpolsterung]]
+}}
+
+<span id="Description"></span>
+==Beschreibung==
+
+Das Werkzeug '''Vertiefung''' beschneidet einen Volumenkörper, indem es eine Skizze oder eine Fläche eines Festkörpers entlang eines geraden Pfades extrudiert.
+
+[[File:PartDesign Pocket example.svg|none]]
+''Die Skizze mit dem Profil (A) wurde an der oberen Fläche des Basis-Festkörpers (B) befestigt; Ergebnis mit durchgehender Vertiefung auf der rechten Seite. '' ''
+
+<span id="Usage"></span>
+==Anwendung==
+
+# Eine einzelne Skizze oder eine oder mehrere Flächen des Körpers auswählen.
+# Es gibt mehrere Möglichkeiten, den Befehl aufzurufen:
+#* Die Schaltfläche {{Button|[[Image:PartDesign_Pocket.svg|16px]] [[PartDesign_Pocket/de|Vertiefung]]}} drücken.
+#* Den Menüeintrag {{MenuCommand|Part Design → Abziehende Formelemente → [[Image:PartDesign_Pocket.svg|16px]] Vertiefung}} auswählen.
+# Parameter der Vertiefung einstellen, siehe [[#Optionen|Optionen]] unten.
+# Die Schaltfläche {{Button|OK}} drücken.
+
+<span id="Options"></span>
+==Optionen==
+
+Während der Erstellung der Vertiefung oder nach einem Doppelklick auf eine bestehende Vertiefung in der [[Tree_view/de|Baumansicht]] wird der Aufgaben-Dialog '''Parameter der Vertiefung''' angezeigt. Er bietet folgende Einstellungen:
+
+[[Image:PartDesign_Pocket_Taskpanel.png|frame|left]]
+
+<span id="Type"></span>
+===Typ===
+
+Typ bietet fünf verschiedene Möglichkeiten zum Festlegen der Länge der Vertiefung:
+
+<span id="Dimension"></span>
+====Abmessung====
+
+Einen numerischen Wert für das '''Tiefenmaß''' der Vertiefung eingeben. Mit der Option '''Symmetrisch zu einer Ebene''' wird die Vertiefung jeweils mit der Hälfte der gegebenen Länge zu beiden Seiten der Skizze oder Fläche ausgeführt.
+
+<span id="Through_all"></span>
+====Durch alles====
+
+Die Vertiefung erstreckt sich bis zur letzten Fläche der Konstruktion, auf die sie in ihrer Richtung trifft. Mit der Option '''Symmetrisch zu einer Ebene''' schneidet die Vertiefung das Material symmetrisch in beide Richtungen durch. Aus technischen Gründen handelt es sich bei '''Durch alles''' tatsächlich um eine 10 Meter lange Vertiefung. Wenn eine größere Vertiefung erforderlich ist, wird der Typ '''Tiefe (Länge)''' benutzt.
+
+<span id="To_first"></span>
+====Bis zur dichtesten Objektbegrenzung====
+
+Die Vertiefung wird bis zur ersten Fläche der Befestigung ausgeführt, auf die sie in ihrer Richtung trifft.
+
+<span id="Up_to_face"></span>
+==== Bis zur Fläche  ====
+
+Die Vertiefung wird bis zu einer Fläche ausgeführt. Die Schaltfläche {{Button|Fläche auswählen}} drücken und eine Fläche oder [[PartDesign_Plane/de|Bezugsebene]] am Körper auswählen.
+
+<span id="Two_dimensions"></span>
+====Zwei Längen====
+
+Dies ermöglicht die Eingabe einer zweiten Länge, mit der die Vertiefung in die entgegengesetzte Richtung ausgedehnt werden soll. Die Richtung kann durch Aktivieren der Option '''Umgekehrt''' geändert werden.
+
+<span id="Up_to_shape"></span>
+====Bis Form====
+
+{{Version/de|1.0}}: Die Vertiefung wird bis zur ausgewählten Form angelegt. Wahlweise die Schaltfläche {{Button|Form auswählen}} drücken und eine Form auswählen. Das Kontrollkästchen {{Button|Alle Flächen auswählen}} kann aktiviert bleiben oder es wird deaktiviert. Nach Betätigung der Schaltfläche {{Button|Auswählen}} sind die Flächen auszuwählen, bis zu welchen die Vertiefung erstellt werden soll.
+
+<span id="Offset_to_face"></span>
+===Abstand zur Fläche===
+
+Abstand zu der Fläche, an der die Vertiefung enden soll. Diese Option steht nur zur Verfügung, wenn für '''Typ''' entweder '''Durch alles''', '''Bis zur dichtesten Objektbegrenzung''',  oder '''Bis zur Oberfläche''' ausgewählt wurde.
+
+<span id="Length"></span>
+===Länge===
+
+Legt die Tiefe der Vertiefung fest. Diese Option steht nur zur Verfügung, wenn für '''Typ''' entweder '''Tiefenmaß''' oder '''Zwei Längen''' ausgewählt wurde. Die Tiefe wird entlang des Richtungsvektors oder entlang der Skizzen- oder Flächennormale gemessen. Negative Werte sind nicht möglich; stattdessen verwendet man dafür die Option '''Umgekehrt'''.
+
+<span id="2nd_length"></span>
+===Zweite Länge===
+
+Legt die Länge der Tasche in der Gegenrichtung fest. Diese Option ist nur verfügbar, wenn der '''Typ''' '''Zwei Längen''' ausgewählt ist.
+
+<span id="Symmetric_to_plane"></span>
+===Symmetrisch zur Ebene ===
+
+Diese Option aktivieren, um jeweils die Hälfte der angegebenen Länge zu beiden Seiten der Skizze oder Fläche auszuführen, wenn für '''Typ''' entweder '''Tiefe''', oder '''Durch alles''' ausgewählt wurde.
+
+<span id="Reversed"></span>
+===Umgekehrt===
+
+Kehrt die Richtung der Vertiefung um.
+
+<span id="Direction"></span>
+===Richtung===
+
+<span id="Direction/edge"></span>
+==== Richtung/Kante ====
+
+Für die Richtung der Extrusion steht Folgendes zur Auswahl:
+
+* '''Skizzennormale''' oder '''Flächennormale:''' Die Skizze oder die Fläche wird entgegen ihrer Normale extrudiert. Wurden mehrere Skizzen oder Flächen ausgewählt, wird die Normale der zuerst gewählten verwendet.
+* '''Referenz auswählen...:''' Die Skizze oder die Fläche wird entgegen einer am Körper ausgewählten geraden Kante oder einer [[PartDesign_Line/de|Bezugslinie]] extrudiert.
+* '''Benutzerdefinierte Richtung:''' Die Skizze oder die Fläche wird in Richtung des des angegebenen Vektors extrudiert.
+
+<span id="Show_direction"></span>
+====Richtung anzeigen====
+
+Wenn Aktiviert, wird die Richtung der Vertiefung angezeigt. Falls die Vertiefung eine '''benutzerdefinierte Richtung''' verwendet, kann diese geändert werden.
+
+<span id="Length_along_sketch_normal"></span>
+====Länge entlang der Skizzennormale====
+
+Wenn Aktiviert, wird die Länge der Vertiefung entlang der Skizzen- oder Flächennormale gemessen, sonst entlang der benutzerdefinierten Richtung.
+
+<span id="Taper_angle"></span>
+===Schrägungswinkel===
+
+Schrägt die Seiten einer Vertiefung in Richtung der Extrusion um den gegebenen Winkel an. Ein positiver Winkel bedeutet, dass der äußere Vertiefungsrand breiter wird. Man beachte, dass innere Strukturen den entgegengesetzten Verjüngungswinkel erhalten. Dies ermöglicht die Konstruktion von Gussformen und (Spritz-) Gussteilen. Diese Option steht nur zur Verfügung, wenn als '''Typ''' entweder '''Abstand''' oder '''Zwei Längen''' ausgewählt wurde.
+
+<span id="2nd_taper_angle"></span>
+===Zweiter Schrägungswinkel===
+
+Schrägt die Seiten einer Vertiefung entgegen der Extrusionsrichtung um den gegebenen Winkel an. Siehe '''Schrägungswinkel'''. Diese Option steht nur zur Verfügung, wenn für '''Typ''' auf '''Zwei Längen''' festgelegt wurde.
+
+<span id="Properties"></span>
+==Eigenschaften==
+
+<span id="Data"></span>
+===Daten===
+
+{{TitleProperty|Part Design}}
+
+* {{PropertyData/de|Refine|Bool}}: Wahr oder falsch. Bereinigt nach dem Vorgang verbleibende Restkanten. Diese Eigenschaft wird zunächst gemäß den Benutzereinstellungen festgelegt (zu finden unter {{MenuCommand|Eigenschaften → Part/Part Design → Allgemein → Modelleinstellungen}}).
+
+{{TitleProperty|Vertiefung}}
+
+* {{PropertyData/de|Type|Enumeration}}: Legt fest, wie die Vertiefung extrudiert wird, siehe [[#Optionen|Optionen]].
+* {{PropertyData/de|Length|Length}}: Legt die Länge der Vertiefung fest, siehe [[#Optionen|Optionen]].
+* {{PropertyData/de|Length2|Length}}: Die Länge der zweiten Vertiefung, wenn die {{PropertyData/de|Typ}} '''Zwei Längen''' ist, siehe [[#Optionen|Optionen]].
+* {{PropertyData/de|Use Custom Vector|Bool}}: Wenn diese Option aktiviert ist, entspricht die Richtung der Vertiefung nicht dem Normalenvektor der Skizze, sondern dem angegebenen Vektor, siehe [[#Optionen|Optionen]].
+* {{PropertyData/de|Direction|Vector}}: Vektor der Richtung der Vertiefung, wenn die {{PropertyData/de|Use Custom Vector}} verwendet wird.
+* {{PropertyData/de|Reference Axis|LinkSub}}
+* {{PropertyData/de|Along Sketch Normal|Bool}}: Wenn ''true'', wird die Vertiefung entlang der Skizzennormalen gemessen. Andernfalls und wenn die {{PropertyData/de|Use Custom Vector}} verwendet wird, wird sie entlang der benutzerdefinierten Richtung gemessen.
+* {{PropertyData/de|Up To Face|LinkSub}}: Eine Fläche, bis zu der die Vertiefung extrudiert wird, siehe [[#Optionen|Optionen]].
+* {{PropertyData/de|Offset|Length}}
+* {{PropertyData/de|Taper Angle|Angle}}
+* {{PropertyData/de|Taper Angle2|Angle}}
+
+{{TitleProperty|Sketch Based}}
+
+* {{PropertyData/de|Profile|LinkSub}}
+* {{PropertyData/de|Midplane|Bool}}
+* {{PropertyData/de|Reversed|Bool}}
+* {{PropertyData/de|Allow Multi Face|Bool}}
+
+<span id="Limitations"></span>
+==Einschränkungen==
+
+* Möglichst den Typ '''Abmessung''' oder '''Durch alles''' einsetzen, da die anderen Typen manchmal Probleme beim Mustern verursachen.
+* Davon abgesehen hat die Funktion Vertiefung die gleichen [[PartDesign_Pad/de#Einschränkungen|Einschränkungen]] wie die Funktion Aufpolsterung.
+
+
+{{Docnav/de
+|[[PartDesign_AdditiveWedge/de|Additives Prisma]]
+|[[PartDesign_Hole/de|Bohrung]]
+|[[PartDesign_Workbench/de|PartDesign]]
+|IconL=PartDesign_AdditiveWedge.svg
+|IconR=PartDesign_Hole.svg
+|IconC=Workbench_PartDesign.svg
+}}
+
+{{PartDesign Tools navi{{#translation:}}}}
+{{Userdocnavi{{#translation:}}}}

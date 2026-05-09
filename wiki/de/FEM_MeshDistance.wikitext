@@ -1,0 +1,80 @@
+<languages/>
+
+{{Docnav/de
+|[[FEM_MeshGroup/de|Netz-Gruppe]]
+|[[FEM_MeshBoundaryLayer/de|2D-Grenzschicht]]
+|[[FEM_Workbench/de|FEM]]
+|IconL=FEM_MeshGroup.svg
+|IconR=FEM_MeshBoundaryLayer.svg
+|IconC=Workbench_FEM.svg
+}}
+
+{{GuiCommandContainer|
+{{GuiCommand/de
+|Name=FEM MeshDistance
+|Name/de=FEM NetzAbstand
+|MenuLocation=Netz → GMSH-Verfeinerungen → Entfernungsbasierte Verfeinerung
+|Workbenches=[[FEM_Workbench/de|FEM]]
+|Version=1.2
+|SeeAlso=[[FEM_tutorial/de|FEM Tutorial]]
+}}
+{{GuiCommandFemInfo
+|Solvers=Alle
+}}
+}}
+
+<span id="Description"></span>
+==Beschreibung==
+
+Der Befehl '''FEM NetzAbstand''' kann verwendet werden, um die Gittergröße anhand des Abstands zu Eckpunkten, Kanten und Flächen festzulegen.
+
+[[File:FM_mesh_distance_task_panel.PNG|400px]]
+{{Caption|Aufgaben-Fenster des MeshDistance-Werkzeugs}}
+
+<span id="Usage"></span>
+==Anwendung==
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+# To enable the command a [[Image:FEM_MeshGmshFromShape.svg|16px]] [[FEM_MeshGmshFromShape|Mesh From Shape by Gmsh]] must be provided first.
+# Select the Mesh object in the [[Tree_View|Tree View]].
+# There are several ways to invoke the command:
+#* Press the {{Button|[[Image:FEM_MeshDistance.svg|16px]] [[FEM_MeshDistance|Distance-Based Refinement]]}} button.
+#* Select the {{MenuCommand|Mesh → GMSH Refinements → [[Image:FEM_MeshDistance.svg|16px]] Distance-Based Refinement}} option from the menu.
+# Edit the four distance vs size fields. From the top to the right:
+#* Mesh size when distance = DistanceMaximum
+#* Mesh size when distance < DistanceMinimum
+#* Distance up to which the mesh size will be SizeMinimum
+#* Distance at which the mesh size will be SizeMaximum
+# Optionally, switch the ''Interpolation: Linear'' field to define if interpolation of mesh size between SizeMinimum and SizeMaximum should be linear or sigmoid function.
+# Optionally, specify the ''Sampling size'' to define the number of sampling points used to discretize curves and surfaces. For surfaces it is the sampling size per direction.
+# Optionally, press the {{Button|[[Image:Preferences-system.svg|x16px]]}} button to edit the global refinement preview settings:
+#* ''Auto enable on open'' - automatically enables the visualization of the refinement mesh size when opening a refinement task dialog.
+#* ''Preview mesh fineness'' - determines how fine the preview mesh is. Larger number means finer mesh (smaller elements).
+# Optionally, press the {{Button|Visualize}} button to visualize the refinement mesh size output. It shows the mesh sizes given by the refinement as colors on a preview mesh. Note that the preview evaluates the refinement on a coarse mesh so details smaller than the mesh size may not be visible.
+# Press the {{Button|Add}} button. Select a vertex, edge or face. To remove objects from the selection, press the {{Button|Remove}} button.
+# Click the {{Button|OK}} button.
+# Close the task.
+#: Result: You now should see a new {{incode|Distance}} object under the {{incode|FEMMeshGmsh}} object in your active analysis container.
+# Double-click on the {{incode|FEMMeshGmsh}} parent object in your Model Tree and press {{Button|Apply}} to force a mesh recalculation.
+# Close the task.
+</div>
+
+Nachdem das Netz erstellt wurde, können seine Eigenschaften mit der [[Property_View/de|Eigenschaften-Ansicht]] geändert werden. Nachdem eine Eigenschaft geändert wurde, muss der Gmsh-Dialog erneut geöffnet werden und auf die Schaltfläche {{Button|Anwenden}} gedrückt werden. (Der Dialog kann während der Änderung der Eigenschaften geöffnet bleiben.)
+
+Es können so viele verschiedene, auf der Entfernung basierende Verfeinerungen erstellt werden, wie benötigt werden.
+
+[[File:FEM_distance_based_refinement.PNG|700px]]
+{{Caption|Beispiel für eine abstandsabhängige Netzverfeinerung}}
+
+
+{{Docnav/de
+|[[FEM_MeshGroup/de|Netz-Gruppe]]
+|[[FEM_MeshBoundaryLayer/de|2D-Grenzschicht]]
+|[[FEM_Workbench/de|FEM]]
+|IconL=FEM_MeshGroup.svg
+|IconR=FEM_MeshBoundaryLayer.svg
+|IconC=Workbench_FEM.svg
+}}
+
+{{FEM_Tools_navi{{#translation:}}}}
+{{Userdocnavi{{#translation:}}}}

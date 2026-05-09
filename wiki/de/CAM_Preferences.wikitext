@@ -1,0 +1,73 @@
+<languages/>
+
+{{Docnav/de
+|[[CAM_fourth_axis/de|Vierte Achse]]
+|[[CAM_scripting/de|Skripterstellung]]
+|[[CAM_Workbench/de|CAM]]
+|IconL=
+|IconR=
+|IconC=Workbench_Path.svg
+}}
+
+{{TOCright}}
+
+<span id="Overview"></span>
+==Übersicht==
+
+Der Einstellungsbildschirm des Arbeitsbereichs [[CAM_Workbench/de|CAM]] befindet sich im [[Preferences Editor/de| Voreinstellungseditor]], {{MenuCommand|Bearbeiten → Einstellungen... → CAM}}.
+
+Es gibt vier Reiter: [[#Auftragseinstellungen|Auftragseinstellungen]], [[#Dressups|Aufbereitungen]], [[#Benutzeroberfläche|Benutzeroberfläche]] und [[#Erweitert|Erweitert]].
+
+<span id="Job_preferences"></span>
+==Auftragseinstellungen==
+
+Es gibt vier Abschnitte: Allgemein, Nachbearbeitungsprogramm, Einrichtung und Werkzeuge.
+
+<span id="Job_preferences_→_General"></span>
+===Auftragseinstellungen → Allgemein===
+
+[[File:Preference_Path_Tab_01_01_V020.png]]
+
+<span id="Job_preferences_→_Post_processor"></span>
+===Auftragseinstellungen → Postprozessor===
+
+[[File:Preference_Path_Tab_01_02_V020.png]]
+
+<span id="Job_preferences_→_Setup"></span>
+===Auftragseinstellungen → Einrichtung===
+
+[[File:Preference_Path_Tab_01_03_V020.png]]
+
+<span id="Job_preferences_→_Tools"></span>
+===Auftragseinstellungen → Werkzeuge===
+
+[[File:Preference_Path_Tab_01_04_V020.png]]
+
+<span id="Dressups"></span>
+==Aufbereitung==
+
+[[File:Preference_Path_Tab_02_V020.png]]
+
+<span id="GUI"></span>
+==Benutzeroberfläche==
+
+[[File:Preference_Path_Tab_03_V020.png]]
+
+<span id="Advanced"></span>
+==Erweitert==
+
+[[File:Preference_Path_Tab_04_V020.png]]
+
+
+{{Docnav/de
+|[[CAM_fourth_axis/de|Vierte Achse]]
+|[[CAM_scripting/de|Skripterstellung]]
+|[[CAM_Workbench/de|CAM]]
+|IconL=
+|IconR=
+|IconC=Workbench_Path.svg
+}}
+
+{{CAM_Tools_navi{{#translation:}}}}
+{{Userdocnavi{{#translation:}}}}
+[[Category:Preferences{{#translation:}}]]

@@ -1,0 +1,61 @@
+<languages/>
+
+{{Docnav
+|[[CAM_Copy/de|Kopie]]
+|[[CAM_SimpleCopy/de|EinfacheKopie]]
+|[[CAM_Workbench/de|CAM]]
+|IconL=CAM_Copy.svg
+|IconR=CAM_SimpleCopy.svg
+|IconC=Workbench_CAM.svg
+}}
+
+{{GuiCommand/de
+|Name=CAM Array
+|Name/de=CAM Anordnung
+|MenuLocation=CAM → Pfadänderung → Anordnung
+|Workbenches=[[CAM_Workbench/de|CAM]]
+}}
+
+<span id="Description"></span>
+==Beschreibung==
+
+Das Befehl [[Image:CAM_Array.svg|24px]] [[CAM_Array/de|Anordnung]] erstellt einen neuen Pfad durch mehrfaches Duplizieren eines anderen Pfades mit einem bestimmten Abstandsintervall.
+
+<span id="Usage"></span>
+==Anwendung==
+
+# Die Bearbeitung auswählen, die man wiederholen möchte
+# Die Schaltfläche {{Button|[[Image:CAM_Array.svg|16px]] [[CAM_Array/de|Anordnung]]}} drücken
+# {{Button|Anwenden}} drücken
+# Die gewünschten Eigenschaften im Datenfeld anpassen
+
+<span id="Properties"></span>
+==Eigenschaften==
+
+*{{PropertyData/de|Type}}: Der Anordnungs-Typ (polar, linear in einer oder zwei Richtungen)
+*{{PropertyData/de|Offset}}: Der Abstand zwischen den Anordnungs-Kopien für jede Richtung
+*{{PropertyData/de|Copies}}: Die Anzahl der Kopien (ohne das Original) für jede Richtung
+
+<span id="Scripting"></span>
+==Skripten==
+
+Siehe auch: [[FreeCAD_Scripting_Basics/de|Grundlagen der Skripterstellung in FreeCAD]].
+
+Beispiel:
+
+{{Code|code=
+#Place code example here.
+}}
+
+
+{{Docnav
+|[[CAM_Copy/de|Kopie]]
+|[[CAM_SimpleCopy/de|EinfacheKopie]]
+|[[CAM_Workbench/de|CAM]]
+|IconL=CAM_Copy.svg
+|IconR=CAM_SimpleCopy.svg
+|IconC=Workbench_CAM.svg
+}}
+
+{{CAM_Tools_navi{{#translation:}}}}
+{{Userdocnavi{{#translation:}}}}

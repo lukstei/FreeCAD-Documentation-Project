@@ -1,0 +1,239 @@
+<languages/>
+{{TOCright}}
+
+<span id="Introduction"></span>
+==Einleitung==
+
+FreeCAD kann ohne seine grafische Benutzerschnittstelle (Graphical User Interface, kurz GUI) ausgeführt werden, in einem Modu, der als 'headless' (kopflos) bezeichnet wird. Dieser stellt mehrere leistungsfähige Methoden zum Skripten, Automatisieren und Einbetten seiner Fähigkeiten in andere Anwendungen bereit. Diese Seite dokumentiert die verschiedenen Möglichkeiten, FreeCAD im Headless-Modus auszuführen.
+
+<span id="Via_the_FreeCAD_Python_Console"></span>
+===In FreeCADs Python-Konsole===
+
+Dies ist ein interaktiver Modus, in dem FreeCAD direkt in einer Python-Konsole startet. Diese Konsole ist eine voll funktionsfähige Python-Umgebung mit allen Python-Modulen von FreeCAD, wie {{incode|Part}}, {{incode|BIM}} und {{incode|Draft}}, die über ihre öffentliche API zugänglich sind. Das Kernmodul {{incode|FreeCAD}} ist integriert, sodass es während der Konsolensitzung nicht explizit importiert werden muss. Andere Module können während der Sitzung nach Bedarf importiert werden (z. B. {{incode|import Part}}).
+
+Dieser Modus kann über die Befehlszeile mit {{incode|FreeCAD -c}} oder {{incode|FreeCADCmd}} gestartet werden. Er bietet dieselben Funktionen wie die Python-Konsole in der vollständigen FreeCAD-Anwendung.
+
+Es eignet sich am besten zum schnellen Testen von Python-Code, der auf die FreeCAD-API zugreift, oder zum Debuggen kleiner Skripte, die einfach in die Konsole eingefügt werden können.
+
+<span id="Via_Python_script"></span>
+===Mit einem Python-Skript===
+
+In diesem Modus wird FreeCAD als Standard-Python-Bibliothek verwendet. Dadurch können Sie die gesamte Python-API in jedes externe Python-Skript oder jede externe Python-Anwendung importieren und sie wie ein natives Modul behandeln.
+
+Um dies zu ermöglichen, muss der Python-Interpreter die FreeCAD-Bibliotheksdatei finden können, die unter Linux und macOS den Namen {{incode|FreeCAD.so}} und auf anderen Plattformen den Namen {{incode|FreeCAD.pyd}} trägt. Fügen dazu ganz am Anfang des Skripts das Verzeichnis dieser Datei an die Suchpfade von Python an. Sobald der Pfad festgelegt ist, kann der Rest des Skripts wie jedes andere Python-Modul auf die FreeCAD-API zugreifen.
+
+Nachfolgend befindet sich ein einfaches Beispiel, das einen Quader erstellt und dessen Volumen und Oberfläche ausgibt:
+
+{{Code|code=
+# Set the path to your FreeCAD installation
+# Example for Linux:
+# FREECADPATH = '/usr/lib/freecad/lib'
+# Example for macOS:
+# FREECADPATH = '/Applications/FreeCAD.app/Contents/Resources/lib'
+# Example for Windows:
+FREECADPATH = 'C:\\Program Files\\FreeCAD\\bin'
+import sys
+sys.path.append(FREECADPATH)
+
+# The rest of the script can now import and use the FreeCAD API
+import FreeCAD
+import Part
+
+# Create a simple geometric shape
+my_box = Part.makeBox(10, 20, 30)
+
+# Access its properties
+print(f"The volume of the box is: {my_box.Volume}")
+print(f"The area of the box is: {my_box.Area}")
+}}
+
+To run the example script, save the code into a file (e.g., {{incode|run_box.py}}) and execute it from your system's terminal with the Python interpreter:
+{{Code|lang=bash|code=
+$ python run_box.py
+The volume of the box is: 6000.0
+The area of the box is: 2200.0
+}}
+
+Dies ist eine sehr leistungsstarke Funktion, die das gesamte Potenzial von FreeCAD für Automatisierungs- und Integrationsaufgaben freisetzt. Man könnte beispielsweise ein Skript schreiben, das sowohl die FreeCAD- als auch die Blender-API nutzt, um Objekte aus einer {{incode|.FCStd}}-Datei programmgesteuert direkt in eine Blender-Szene zu importieren.
+
+Beachte, dass dieser Modus für die Verwendung der FreeCAD-API ohne GUI vorgesehen ist. Zwar können einige GUI-bezogene Module importiert werden, doch ist die API-Nutzung, die direkt auf GUI-Komponenten zugreift oder diese manipuliert, sehr eingeschränkt und wird in einem headless-Kontext im Allgemeinen nicht unterstützt.
+
+<span id="Additional_considerations_for_Workbench_modules_in_headless_mode"></span>
+==== Zusätzliche Überlegungen zu Arbeitsbereichs-Modulen im Headless-Modus ====
+
+Wenn FreeCAD als Python-Bibliothek in einem headless-Kontext verwendet wird (beispielsweise über einen Standard-Python-Interpreter oder {{incode|FreeCADCmd}}), stehen nicht alle Arbeitsbereich-Module automatisch zur Verfügung, selbst wenn die FreeCAD-Kernmodule erfolgreich importiert werden können.
+
+Insbesondere Module, die sich im Verzeichnis {{incode|Mod/}} befinden (wie z. B. PartDesign oder Untermodule von Part), werden von Python möglicherweise nicht erkannt, sofern ihre Pfade nicht explizit zu {{incode|sys.path}} hinzugefügt werden. Dies kann dazu führen, dass Dokumentobjekte als generische Typen (z. B. {{incode|GeoFeature}}) anstelle ihrer spezifischen Typen (z. B. {{incode|PartDesign::Body}}) geladen werden oder dass der Import von Arbeitsbereichs-bezogenen Modulen fehlschlägt.
+
+Um die volle Funktionalität zu gewährleisten, kann es erforderlich sein, den Python-Suchpfad manuell um das FreeCAD-Verzeichnis {{incode|Mod/}} und in manchen Fällen um bestimmte Unterverzeichnisse zu erweitern:
+
+{{Code|code=
+import sys
+
+# Example paths (adjust to your installation)
+sys.path.append("/usr/lib/freecad/Mod")
+sys.path.append("/usr/lib/freecad/Mod/Part")
+
+# Workbench modules can now be imported
+import PartDesign
+from BOPTools import BOPFeatures
+}}
+
+Die genauen Pfade hängen von der Plattform und der Installationsmethode ab.
+
+Diese manuelle Konfiguration stellt sicher, dass Arbeitsbereichs-Module importiert werden können, Dokumentobjekte mit den richtigen Typen rekonstruiert werden und zusätzliche Python-Dienstprogramme, die mit den Arbeitsbereichen gebündelt sind, zur Verfügung stehen.
+
+Es muss beachtet werden, dass die FreeCAD-GUI-Umgebung diese Initialisierung automatisch durchführt. Bei der Verwendung ohne grafische Benutzeroberfläche muss dieser Schritt jedoch explizit vom Benutzer durchgeführt werden.
+
+Siehe [[Embedding_FreeCAD/de|FreeCAD einbinden]].
+
+<span id="Via_shell_script"></span>
+===Mit einem Shell-Skript===
+
+FreeCAD kann auch ohne Kopf (engl. headless) aus einem Shell-Skript heraus ausgeführt werden, indem {{incode|FreeCAD -c}} oder {{incode|FreeCADCmd}} gefolgt von den erforderlichen Argumenten aufrufen wird.
+
+Eine vollständige Liste der verfügbaren Befehlszeilenargumente kann mit dem Flag {{incode|--help}} angezeigt werden. Hier ist ein Beispiel für die Hilfeausgabe für FreeCAD 1.0.2:
+
+{| class="wikitable mw-collapsible mw-collapsed" style="width:100%;"
+|+ style="text-align: left;" | '''Command-line arguments for FreeCAD 1.0.2 (Click to expand)'''
+|-
+| {{Code|lang=bash|code=
+$ FreeCAD -c --help
+FreeCAD
+
+For a detailed description see https://wiki.freecad.org/Start_up_and_Configuration
+
+Usage: FreeCAD [options] File1 File2 ...
+
+Allowed options:
+
+Generic options:
+  -v [ --version ]          Prints version string
+  --verbose                 Prints verbose version string
+  -h [ --help ]             Prints help message
+  -c [ --console ]          Starts in console mode
+  --response-file arg       Can be specified with '@name', too
+  --dump-config             Dumps configuration
+  --get-config arg          Prints the value of the requested configuration key
+  --set-config arg          Sets the value of a configuration key
+  --keep-deprecated-paths   If set then config files are kept on the old 
+                            location
+
+Configuration:
+  -l [ --write-log ]        Writes FreeCAD.log to the user directory.
+  --log-file arg            Unlike --write-log this allows logging to an 
+                            arbitrary file
+  -u [ --user-cfg ] arg     User config file to load/save user settings
+  -s [ --system-cfg ] arg   System config file to load/save system settings
+  -t [ --run-test ] arg     Run a given test case (use 0 (zero) to run all 
+                            tests). If no argument is provided then return list
+                            of all available tests.
+  -r [ --run-open ] arg     Run a given test case (use 0 (zero) to run all 
+                            tests). If no argument is provided then return list
+                            of all available tests.  Keeps UI open after 
+                            test(s) complete.
+  -M [ --module-path ] arg  Additional module paths
+  -E [ --macro-path ] arg   Additional macro paths
+  -P [ --python-path ] arg  Additional python paths
+  --disable-addon arg       Disable a given addon.
+  --single-instance         Allow to run a single instance of the application
+  --safe-mode               Force enable safe mode
+  --pass arg                Ignores the following arguments and pass them 
+                            through to be used by a script
+}}
+|}
+
+Diese Methode eignet sich ideal für automatisierte Aufgaben und Skripte zur kontinuierlichen Integration (CI). Häufige Anwendungsfälle sind die Ausführung der gesamten Testsuite mit {{incode|FreeCADCmd -t 0}} oder die Ausführung von Tests für ein bestimmtes Modul, wie z. B. {{incode|FreeCADCmd -t TestArch}} (alle Arbeitsbereich BIM-Tests) oder {{incode|FreeCADCmd -t TestArch.TestWall}} (nur die Wandtests des Arbeitsbereichs BIM).
+
+<span id="Executing_Python_code_directly"></span>
+==== Python-Code direkt ausführen ====
+
+Die ausführbaren Befehlszeilenprogramme von FreeCAD können auch als spezialisierte Python-Interpreter fungieren, wodurch Python-Code direkt ausgeführt werden kann. Dies bietet eine bequeme und leistungsstarke Alternative zur Einbettung von FreeCAD in ein externes Python-Skript.
+
+'''Ausführen eines Inline-Skripts'''
+
+Eine Zeichenfolge mit Python-Code kann direkt als einzelnes Argument übergeben werden. Dies ist nützlich für sehr kurze Befehle mit einem einzigen Zweck. Beachte, dass das Befehlszeilenargument kein Pfad zu einer vorhandenen Datei sein darf, damit dies funktioniert.
+
+* '''Headless-Modus''': Mit {{incode|FreeCADCmd}} wird der Code ausgeführt und anschließend sofort beendet. Dies ist ideal für Skripte.
+{{Code|lang=bash|code=
+$ FreeCADCmd "import Part; print(Part.makeBox(10,5,15).Volume)"
+}}
+* '''Interaktiver Modus''': Mit {{incode|FreeCAD -c}} wird der Code ausgeführt und anschließend eine interaktive Python-Konsolensitzung geöffnet. Dies ist nützlich für schnelle Tests, bei denen Sie anschließend den Status überprüfen möchten.
+{{Code|lang=bash|code=
+$ FreeCAD -c "import Part; my_box = Part.makeBox(10,5,15)"
+}}
+
+'''Ausführen einer Skriptdatei'''
+
+Eine leistungsfähigere Methode ist die Verwendung von FreeCAD zur direkten Ausführung einer Python-Skriptdatei. Dies ist der empfohlene Ansatz für alle nicht trivialen kopflosen-Modus-Aufgaben (engl. headless mode).
+
+{{Code|lang=bash|code=
+$ FreeCADCmd /path/to/my_script.py
+}}
+
+Wenn ein Skript auf diese Weise ausgeführt wird, ist die FreeCAD-Umgebung bereits konfiguriert. Der entscheidende Vorteil besteht darin, dass das Skript den Standardcode {{incode|sys.path.append()}} '''nicht benötigt'''. Die FreeCAD-Module stehen sofort zum Import bereit.
+
+Zum Beispiel, eine Datei mit Namen  {{incode|create_box.py}} könnte enthalten:
+{{Code|lang=python|code=
+import Part
+# Das FreeCAD-Modul ist bereits verfügbar, kann aber explizit importiert werden
+import FreeCAD
+
+# Erzeugt ein neues Dokument und fügt eine Quader hinzu 
+doc = FreeCAD.newDocument()
+box_obj = doc.addObject("Part::Box", "MyBox")
+doc.recompute()
+
+# Exportiere das Teil in eine STEP-Datei Part.export([box_obj], "my_box_model.step")
+
+print("Quader erstellt und erfolgreich exportiert nach my_box_model.step")
+}}
+Das Ausführen dieses Skripts vom Terminal aus ist ganz einfach::
+{{Code|lang=bash|code=
+$ FreeCADCmd create_box.py
+Quader erstellt und erfolgreich exportiert nach my_box_model.step
+}}
+
+<span id="Examples"></span>
+==Beispiele==
+
+<span id="Searching_FreeCAD_modules"></span>
+===FreeCAD-Module suchen===
+
+# Das Terminal öffnen und Folgendes eingeben:
+#:{{incode|$ /path/to/FreeCAD -c}}
+#::oder
+#:{{incode|$ /path/to/FreeCADCmd}}
+# Eine Python-Shell wird mit einer Eingabeaufforderung gestartet. Folgendes eingeben: {{incode|help()}}.
+# Ein Hilfetext wird angezeigt.
+# Tippe {{incode|modules freecad}}.
+
+<span id="Scenegraph_representation"></span>
+=== Szenengraph-Darstellung ===
+
+Es ist nicht möglich, die [[Viewprovider/de|Viewprovider]] im kopflosen Modus zu erzeugen oder zu erreichen. Es ist möglich, {{incode|FreeCADGui}} im kopflosen Modus zu laden, aber es gibt keine Möglichkeit, auf das GUI-Dokument zuzugreifen, da es nicht erstellt wird und folglich keine Viewprovider vorhanden sind.
+
+Was jedoch möglich ist, ist die Erstellung eines[[Scenegraph/de|Szenengraph]]-Darstellung eines Objekts:
+
+{{Code|lang=python|code=
+import FreeCADGui as Gui
+from pivy import coin
+
+Gui.setupWithoutGUI()
+doc = App.newDocument()
+obj = doc.addObject("Part::Box","Box")
+doc.recompute()
+view = Gui.subgraphFromObject(obj)
+}}
+
+Siehe Forenbeitrag: [https://forum.freecad.org/viewtopic.php?f=10&t=55794&p=481586#p481586 forum thread].
+
+<span id="Related"></span>
+== Verwandt ==
+
+* [[Embedding_FreeCAD/de#Using_FreeCAD_without_GUI|FreeCAD benutzen ohne GUI]]
+* [[Start_up_and_Configuration/de#Running_FreeCAD_without_GUI_(headless)|FreeCAD ohne grafische Benutzeroberfläche ausführen (kopflos)]]
+
+
+[[Category:Developer Documentation{{#translation:}}]]
+[[Category:Poweruser Documentation{{#translation:}}]]

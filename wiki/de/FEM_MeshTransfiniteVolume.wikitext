@@ -1,0 +1,77 @@
+<languages/>
+
+{{Docnav/de
+|[[FEM_MeshTransfiniteSurface/de|Strukturierte transfinite Fläche]]
+|[[FEM_CreateElementsSet/de|Elemente löschen]]
+|[[FEM_Workbench/de|FEM]]
+|IconL=FEM_MeshTransfiniteSurface.svg
+|IconR=FEM_CreateElementsSet.svg
+|IconC=Workbench_FEM.svg
+}}
+
+{{GuiCommandContainer|
+{{GuiCommand/de
+|Name=FEM MeshTransfiniteVolume
+|Name/de=FEM NetzTransfinitesVolumen
+|MenuLocation=Netz → GMSH-Verfeinerungen → Strukturiertes transfinites Volumen
+|Workbenches=[[FEM_Workbench/de|FEM]]
+|Version=1.2
+|SeeAlso=[[FEM_tutorial/de|FEM Tutorial]]
+}}
+{{GuiCommandFemInfo
+|Solvers=Alle
+}}
+}}
+
+<span id="Description"></span>
+==Beschreibung==
+
+Der Befehl '''FEM NetzTransfinitesVolumen''' erzeugt ein strukturiertes Netz in einem 4- oder 5-seitigen Volumen, das von transfiniten Flächen begrenzt wird.
+
+[[File:FEM_mesh_transfinite_volume_task_panel.PNG|400px]]
+{{Caption|Aufgaben-Fenster des Werkzeugs MeshTransfiniteVolume}}
+
+<span id="Usage"></span>
+==Anwendung==
+
+<div lang="en" dir="ltr" class="mw-content-ltr">
+# To enable the command a [[Image:FEM_MeshGmshFromShape.svg|16px]] [[FEM_MeshGmshFromShape|Mesh From Shape by Gmsh]] must be provided first.
+# Select the Mesh object in the [[Tree_View|Tree View]].
+# There are several ways to invoke the command:
+#* Press the {{Button|[[Image:FEM_MeshTransfiniteVolume.svg|16px]] [[FEM_MeshTransfiniteVolume|Structured Transfinite Volume]]}} button.
+#* Select the {{MenuCommand|Mesh → GMSH Refinements → [[Image:FEM_MeshTransfiniteVolume.svg|16px]] Structured Transfinite Volume}} option from the menu.
+# Optionally, use the ''Mixed mesh elements'' checkbox.
+# Optionally, use the ''Auto apply transfinite surfaces and curves'' checkbox and select the Surface type (Left, Right, AlternateRight or AlternateLeft, specify the number of nodes, distribution type (Constant, Bump, Bump Inverted, Progression or Progression Inverted) and the corresponding coefficient.
+#* Optionally, use the ''Recombine'' checkbox. If activated, all edges and surfaces belonging to the selected volumes that do not have transfinite definitions already become transfinite automatically. Use strategically placed transfinite curve and surface definitions to guide the automatic algorithm.
+# Press the {{Button|Add}} button. Select a solid. To remove objects from the selection, press the {{Button|Remove}} button.
+# Click the {{Button|OK}} button.
+# Close the task.
+#: Result: You now should see a new {{incode|TransfiniteVolume}} object under the {{incode|FEMMeshGmsh}} object in your active analysis container.
+# Double-click on the {{incode|FEMMeshGmsh}} parent object in your Model Tree and press {{Button|Apply}} to force a mesh recalculation.
+# Close the task.
+</div>
+
+Nachdem das Netz erstellt wurde, können seine Eigenschaften mit der [[Property_View/de|Eigenschaften-Ansicht]] geändert werden. Nachdem eine Eigenschaft geändert wurde, muss der Gmsh-Dialog erneut geöffnet werden und auf die Schaltfläche {{Button|Anwenden}} gedrückt werden. (Der Dialog kann während der Änderung der Eigenschaften geöffnet bleiben.)
+
+Es können so viele verschiedene transfinite Volumen wie nötig erstellt werden.
+
+<span id="Notes"></span>
+==Hinweise==
+
+* Die Verwendung dieses Werkzeugs bei aktivierten Kontrollkästchen ''Transfinite Oberflächen und Kurven automatisch anwenden'' und ''Neu kombinieren'' ist der einfachste Weg, um strukturierte Hexaeder-Netze mithilfe des transfiniten Gmsh-Algorithmus zu erzeugen. Alle Teilvolumina müssen jedoch 5 oder 6 Flächen mit jeweils 3 oder 4 Kanten aufweisen.
+
+[[File:FEM_transfinite_volume.png|600px]]
+{{Caption|Strukturiertes hexaedrisches Netz, das mit dem Transfinite-Volume-Werkzeug erzeugt wurde (der Vorsprung wurde in Teilvolumina mit der entsprechenden Anzahl an Flächen und Kanten unterteilt)}}
+
+
+{{Docnav/de
+|[[FEM_MeshTransfiniteSurface/de|Strukturierte transfinite Fläche]]
+|[[FEM_CreateElementsSet/de|Elemente löschen]]
+|[[FEM_Workbench/de|FEM]]
+|IconL=FEM_MeshTransfiniteSurface.svg
+|IconR=FEM_CreateElementsSet.svg
+|IconC=Workbench_FEM.svg
+}}
+
+{{FEM_Tools_navi{{#translation:}}}}
+{{Userdocnavi{{#translation:}}}}

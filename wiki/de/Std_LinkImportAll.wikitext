@@ -1,0 +1,49 @@
+<languages/>
+
+{{Docnav/de
+|[[Std_LinkImport/de|VerknüpfungImportieren]]
+|[[Std_VarSet/de|VarSet]]
+|[[Std_Base/de|Std Basis]]
+|IconL=Std_LinkImport.svg
+|IconR=Std_VarSet.svg
+|IconC=Freecad.svg
+}}
+
+{{GuiCommand/de
+|Name=Std LinkImportAll
+|Name/de=Std AlleVerknüpfungenImportieren
+|MenuLocation=Keiner
+|Workbenches=Alle
+|Version=0.19
+|SeeAlso=[[Std_LinkMake/de|Std VerknüpfungErstellen]], [[Std_LinkMakeRelative/de|Std UnterverknüpfungErstellen]], [[Std_LinkImport/de|Std VerknüpfungImportieren]]
+}}
+
+<span id="Description"></span>
+==Beschreibung==
+
+[[File:Std_LinkImportAll.svg|16px]] [[Std_LinkImportAll/de|Std AlleVerknüpfungenImportieren]] importiert alle {{PropertyData/de|Linked Object}}s aus Verknüpfungen in das aktuelle Dokument, und ändert anschließend die Befestigung um auf diese importierten Objekte zu verweisen.
+
+Dieser Befehl führt Folgendes aus: [[File:Std_LinkImport.svg|16px]] [[Std_LinkImport/de|Std VerknüpfungImportieren]] für alle Verknüpfungen in einem Dokument.
+
+<span id="Usage"></span>
+==Anwendung==
+
+# Stelle sicher Du hast ein "Quell"-Dokument mit Original-Objekten, und ein zweites "Ziel"-Dokument mit einer Verknüpfung zu dem Objekt.
+# Öffne das Ziel-Dokument und drücke {{Button|[[File:Std_LinkImportAll.svg|16px]] [[Std_LinkImportAll/de|Std AlleVerknüpfungenImportieren]]}}.
+
+[[File:Std_Link_tree_import_all_1_example.png]] [[File:Std_Link_tree_import_all_2_example.png]]
+
+{{Caption|Links: Eine Verknüpfung zeigt auf das Objekt im "Quell"-Dokument. Rechts: das Original-Objekt wurde in das "Ziel"-Dokument importiert (kopiert), und die bestehende Verknüpfung wurde geändert, um auf diese Kopie zu verweisen, so dass sie nicht weiterhin auf das Objekt in der "Quelle" verweist.}}
+
+
+{{Docnav/de
+|[[Std_LinkImport/de|VerknüpfungImportieren]]
+|[[Std_VarSet/de|VarSet]]
+|[[Std_Base/de|Std Basis]]
+|IconL=Std_LinkImport.svg
+|IconR=Std_VarSet.svg
+|IconC=Freecad.svg
+}}
+
+{{Std_Base_navi{{#translation:}}}}
+{{Userdocnavi{{#translation:}}}}

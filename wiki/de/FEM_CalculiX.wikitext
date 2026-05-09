@@ -1,0 +1,92 @@
+<languages/>
+{{TOCright}}
+
+<span id="Introduction"></span>
+==Einleitung==
+
+Diese Seite sammelt Informationen über den [http://www.calculix.de/ CalculiX] Finite-Elemente-Solver, den Standard-Solver im Arbeitsbereich [[Image:Workbench_FEM.svg|24px]] [[FEM_Workbench/de|FEM]] für strukturelle und thermo-mechanische Analysen. Abhängig vom Betriebssystem, mit dem Sie arbeiten, müssen Sie CalculiX installieren, bevor Sie Ihre erste Simulation durchführen. Siehe dazu [[FEM_Install/de|FEM Install]].
+
+Der Solver ist in der Lage, lineare und nicht-lineare Berechnungen für statische, dynamische und thermische Probleme durchzuführen. Der Solver arbeitet mit einer Abaqus-ähnlichen Eingabedatei ({{incode|.inp}}), was bedeutet, dass er mit verschiedenen Präprozessoren verwendet werden kann, die dieses Format unterstützen. Das Programm enthält einen eigenen grafischen Präprozessor, der jedoch nicht von FreeCAD verwendet wird, sondern nur vom Solver selbst.
+
+CalculiX ist so konzipiert, dass es auf Unix-Plattformen wie Linux und Irix-Computern, aber auch auf Windows läuft. CalculiX wurde von Ingenieuren der MTU Aero Engines, München, Deutschland, entwickelt, um sie bei der Konstruktion von Maschinen wie Düsenturbinen zu unterstützen. Die Software wird derzeit unter den Bedingungen der GPL Version 2 der Öffentlichkeit zugänglich gemacht.
+
+<span id="Integration_with_FreeCAD"></span>
+==Integration in FreeCAD==
+
+Die Interaktion zwischen dem Arbeitsbereich [[FEM_Workbench/de|FEM]] und CalculiX erfolgt durch das Schreiben und Lesen von Textdateien. Die Reihenfolge der Operationen ist wie folgt:
+
+# Es wird eine CalculiX-Eingabedatei mit den für die Simulation erforderlichen Details erstellt.
+# Der CalculiX-Solver wird mit dieser Eingabedatei gestartet.
+# Die Ausgabe des Solvers wird protokolliert.
+# Die Ausgabedateien des Solvers werden gelesen, wenn sie verfügbar sind.
+
+Das Werkzeug [[FEM_SolverControl/de|FEM Control Solver]] verwaltet den gesamten Prozess. Benutzerinteraktion im Prozess ist möglich.
+
+<span id="Preprocessing_interface"></span>
+== Preprocessing-Schnittstelle ==
+
+Die Eingabedatei, die CalculiX verwendet, kann bearbeitet werden bevor der Löser gestartet wird. CalculiX verwendet keine Einheiten, und es liegt in der Verantwortung des Benutzers, sicherzustellen, dass im gesamten Eingabedeck durchgehend dasselbe Einheitensystem verwendet wird. Die Einheiten, in denen FreeCAD die Eingabedatei schreibt, sind unabhängig vom Einheitensystem, das im FreeCAD-Projekt oder in den Einstellungen festgelegt ist. Die Eingabedatei wird immer unter Verwendung des SI-Einheitensystems (mm) geschrieben:
+* Länge: mm,
+* Kraft: N,
+* Masse: Tonne,
+* Zeit: s,
+* Spannung: MPa,
+* Energie: mJ,
+* Dichte: Tonne/mm³.
+
+Die CalculiX-Schnittstelle unterstützt die folgenden Objekte:
+
+<span id="Finite_elements"></span>
+=== Finite Elemente ===
+
+* 3D-Festkörper: 
+** tetraedrisch: C3D4, C3D10
+** hexaedrisch: C3D8(R), C3D20(R)
+* 3D-Schalen- und Membranstrukturen:
+** dreieckig: S3, S6, M3D3, M3D6
+** viereckig: S4(R), S8(R), M3D4(R), M3D8(R)
+* 2D-Ebenenbeanspruchung, Ebenenverformung und achsensymmetrisch:
+** dreieckig: CPS3, CPS6, CPE3, CPE6, CAX3, CAX6
+** viereckig: CPS4(R), CPS8(R), CPE4(R), CPE8(R), CAX4(R), CAX8(R)
+* 3D-Balken und Fachwerk: B31(R), B32(R), T3D2, T3D3
+
+Weitere Informationen zu den unterstützten CalculiX-Elementen sind auf der Seite [[FEM_Mesh_CalculiX/de|FEM Netz CalculiX]] zu finden.
+
+<span id="Analysis"></span>
+===Untersuchung===
+
+* Lineare und nichtlineare statische Analyse
+* Frequenzanalyse
+* Lineare Knickanalyse
+* Gekoppelte thermisch-strukturelle Analyse, reine Wärmeübertragungsanalyse
+* Elektrostatische Analyse
+
+<span id="Materials"></span>
+===Materialien===
+
+* Linear elastische isotrope Materialien (gleichförmige Eigenschaften in allen Richtungen)
+* Plastizität mit isotroper oder kinematischer Verfestigung
+
+<span id="Postprocessing_interface"></span>
+== Preprocessing-Schnittstelle ==
+
+Die FEM Workbench lädt CalculiX-Ergebnisse in ein [[FEM_ResultShow/de|result-Objekt]], das Folgendes enthält:
+* Verdrängungen
+* Spannungen
+* Dehnungen
+* Äquivalente plastische Dehnung (PEEQ) - wenn nichtlineares Material verwendet wurde
+* Temperatur - für thermomechanische Analysen
+FreeCAD liest die Ergebnisse aus der Datei {{FileName|*.frd}}, die von CalculiX erstellt wurde. Wenn diese Ergebnisse mehrere Zeitschritte enthalten, wird jeder Zeitschritt in FreeCAD als ein neues Ergebnisobjekt importiert. Dasselbe Verhalten gilt für Frequenz- oder Knickanalysen mit mehreren Eigenwerten.
+
+Die Reaktionskräfte sind in der Datei ''ccx_dat_file'' zu finden, die die Reaktionskraftkomponenten (fx, fy, fz) für jede feste Randbedingung und für jede Verschiebungsrandbedingung, die die Translationsfreiheitsgrade einschränkt, enthält.
+
+<span id="Related"></span>
+==Verwandtes==
+
+* [[FEM_Mesh_CalculiX/de|FEM Mesh CalculiX]]
+* Die Seite [[FEM_Preferences/de#CalculiX|CalculiX]] in den Einstellungen des Arbeitsbereichs FEM
+
+
+{{FEM_Tools_navi{{#translation:}}}}
+[[Category:Poweruser_Documentation{{#translation:}}]]
+[[Category:Developer{{#translation:}}]]
