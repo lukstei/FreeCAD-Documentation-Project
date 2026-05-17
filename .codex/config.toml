@@ -1,0 +1,17 @@
+[mcp_servers.freecad]
+command = "uvx"
+args = ["freecad-mcp"]
+enabled = true
+startup_timeout_sec = 20
+
+[mcp_servers.freecad.tools.list_documents]
+approval_mode = "approve"
+
+[mcp_servers.freecad.tools.get_objects]
+approval_mode = "approve"
+
+[mcp_servers.freecad.tools.execute_code]
+approval_mode = "approve"
+
+[mcp_servers.freecad.tools.get_view]
+approval_mode = "approve"
