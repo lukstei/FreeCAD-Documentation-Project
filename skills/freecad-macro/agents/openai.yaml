@@ -1,0 +1,4 @@
+interface:
+  display_name: "FreeCAD Macro"
+  short_description: "Create or edit macros in macros/"
+  default_prompt: "Use $freecad-macro to create or modify a FreeCAD .FCMacro in this repository's macros directory."

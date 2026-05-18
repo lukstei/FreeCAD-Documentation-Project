@@ -54,16 +54,6 @@ For broad topic work:
 3. Prefer English root pages and `en/` pages when this repo contains localized copies.
 4. Summarize from the files actually read, and cite local paths in the final answer.
 
-## UI Command Names
-
-When an answer mentions FreeCAD UI command names, always include both the English and German command names:
-
-```text
-English command name (German: Deutscher Befehlsname)
-```
-
-If the German UI label cannot be verified from local documentation or source files, say that the German label was not found locally instead of guessing.
-
 ## Guardrails
 
 - Treat documentation search as read-only unless the user asks to edit docs.
