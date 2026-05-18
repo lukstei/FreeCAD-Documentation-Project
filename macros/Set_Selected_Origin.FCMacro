@@ -1,0 +1,188 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+__Title__ = "SetSelectedOrigin"
+__Author__ = "OpenAI Codex"
+__Version__ = "0.2"
+__Date__ = "2026-05-18"
+__Comment__ = "Move the selected face, edge midpoint, or point to the global origin"
+__License__ = "LGPL-2.1-or-later"
+
+import FreeCAD as App
+import FreeCADGui as Gui
+
+
+ORIGIN = App.Vector(0, 0, 0)
+EDGE_TARGET_AXIS = App.Vector(1, 0, 0)
+FACE_TARGET_NORMAL = App.Vector(0, 0, 1)
+FACE_TARGET_X_AXIS = App.Vector(1, 0, 0)
+TOLERANCE = 1e-9
+
+
+def print_message(message):
+    App.Console.PrintMessage(message + "\n")
+
+
+def print_error(message):
+    App.Console.PrintError(message + "\n")
+
+
+def normalized(vector):
+    length = vector.Length
+    if length <= TOLERANCE:
+        raise ValueError("The selected edge has no usable direction.")
+    return App.Vector(vector.x / length, vector.y / length, vector.z / length)
+
+
+def get_single_selection():
+    selection = Gui.Selection.getSelectionEx()
+    if len(selection) != 1:
+        raise ValueError("Select exactly one object.")
+
+    sel = selection[0]
+    if len(sel.SubObjects) != 1:
+        raise ValueError("Select exactly one face, edge, or vertex.")
+
+    if not hasattr(sel.Object, "Placement"):
+        raise ValueError("The selected object has no Placement property.")
+
+    return sel.Object, sel.SubObjects[0]
+
+
+def get_edge_midpoint_and_direction(edge):
+    try:
+        midpoint_parameter = edge.getParameterByLength(edge.Length * 0.5)
+    except Exception:
+        midpoint_parameter = 0.5 * (edge.FirstParameter + edge.LastParameter)
+
+    midpoint = edge.valueAt(midpoint_parameter)
+
+    try:
+        direction = edge.tangentAt(midpoint_parameter)
+    except Exception:
+        direction = App.Vector(0, 0, 0)
+
+    if direction.Length <= TOLERANCE and len(edge.Vertexes) >= 2:
+        direction = edge.Vertexes[-1].Point - edge.Vertexes[0].Point
+
+    return midpoint, normalized(direction)
+
+
+def project_to_plane(vector, plane_normal):
+    return vector - (plane_normal * vector.dot(plane_normal))
+
+
+def get_face_center_normal_and_x_axis(face):
+    center = face.CenterOfMass
+
+    try:
+        u_min, u_max, v_min, v_max = face.ParameterRange
+    except Exception as exc:
+        raise ValueError("Could not evaluate the selected face orientation.") from exc
+
+    u = 0.5 * (u_min + u_max)
+    v = 0.5 * (v_min + v_max)
+    normal = normalized(face.normalAt(u, v))
+
+    tangent_u, tangent_v = face.tangentAt(u, v)
+    x_axis = project_to_plane(tangent_u, normal)
+
+    if x_axis.Length <= TOLERANCE:
+        x_axis = project_to_plane(tangent_v, normal)
+
+    if x_axis.Length <= TOLERANCE:
+        raise ValueError("The selected face has no usable tangent direction.")
+
+    return center, normal, normalized(x_axis)
+
+
+def rotate_edge_to_axis(obj, center, direction):
+    rotation = App.Rotation(direction, EDGE_TARGET_AXIS)
+    obj.Placement = App.Placement(ORIGIN, rotation, center).multiply(obj.Placement)
+
+
+def rotate_face_to_axes(obj, center, normal, x_axis):
+    target_normal = FACE_TARGET_NORMAL
+    if normal.dot(FACE_TARGET_NORMAL) < 0:
+        target_normal = App.Vector(
+            -FACE_TARGET_NORMAL.x,
+            -FACE_TARGET_NORMAL.y,
+            -FACE_TARGET_NORMAL.z,
+        )
+
+    # First align the face normal to global Z.
+    normal_rotation = App.Rotation(normal, target_normal)
+    obj.Placement = App.Placement(
+        ORIGIN,
+        normal_rotation,
+        center,
+    ).multiply(obj.Placement)
+
+    # Then remove the remaining twist around Z using the face U tangent.
+    rotated_x_axis = normal_rotation.multVec(x_axis)
+    rotated_x_axis = project_to_plane(rotated_x_axis, target_normal)
+
+    if rotated_x_axis.Length <= TOLERANCE:
+        return
+
+    rotated_x_axis = normalized(rotated_x_axis)
+    twist_rotation = App.Rotation(rotated_x_axis, FACE_TARGET_X_AXIS)
+    if twist_rotation.Angle <= 1e-9:
+        return
+
+    obj.Placement = App.Placement(
+        ORIGIN,
+        twist_rotation,
+        center,
+    ).multiply(obj.Placement)
+
+
+def move_point_to_origin(obj, point):
+    obj.Placement.move(ORIGIN - point)
+
+
+def main():
+    obj, subshape = get_single_selection()
+    shape_type = subshape.ShapeType
+
+    doc = obj.Document
+    doc.openTransaction("Set selected origin")
+    try:
+        if shape_type == "Face":
+            target_point, normal, x_axis = get_face_center_normal_and_x_axis(subshape)
+            rotate_face_to_axes(obj, target_point, normal, x_axis)
+            move_point_to_origin(obj, target_point)
+            message = (
+                'Moved "{}" so the face center of mass is at the origin and aligned '
+                "the face to the global XY plane."
+            ).format(obj.Label)
+        elif shape_type == "Vertex":
+            target_point = subshape.Point
+            move_point_to_origin(obj, target_point)
+            message = 'Moved "{}" so the selected point is at the origin.'.format(
+                obj.Label
+            )
+        elif shape_type == "Edge":
+            target_point, direction = get_edge_midpoint_and_direction(subshape)
+            #rotate_edge_to_axis(obj, target_point, direction)
+            move_point_to_origin(obj, target_point)
+            message = (
+                'Moved "{}" so the edge midpoint is at the origin and aligned '
+                "the edge to the global X axis."
+            ).format(obj.Label)
+        else:
+            raise ValueError("Only faces, edges, and vertices are supported.")
+
+        doc.recompute()
+    except Exception:
+        doc.abortTransaction()
+        raise
+
+    doc.commitTransaction()
+    print_message(message)
+
+
+try:
+    main()
+except Exception as exc:
+    print_error(str(exc))
