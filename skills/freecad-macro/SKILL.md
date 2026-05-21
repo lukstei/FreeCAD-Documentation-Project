@@ -30,6 +30,13 @@ description: Create, modify, or debug FreeCAD macros in this repository's `macro
 4. Open the most relevant wiki pages and inspect the actual text before relying on them.
 5. Only after the doc pass, create or modify the macro in `macros/`.
 
+## FreeCAD MCP Cost Control
+
+- Prefer Context7, the local wiki export, and macro/source inspection over FreeCAD MCP tools when they are sufficient to answer the question or guide the edit.
+- Avoid FreeCAD MCP calls that produce screenshots unless a runtime or visual check is actually necessary. Several FreeCAD MCP tools attach screenshots automatically, so do not use them for casual exploration.
+- When a FreeCAD MCP validation step is necessary, minimize the number of calls and keep each check tightly scoped so one screenshot-heavy step answers as much as possible.
+- If an explicit screenshot is necessary, start with the smallest useful capture, typically `width: 320`, and only increase the resolution when that image is genuinely insufficient.
+
 ## Authoring Rules
 
 - Prefer explicit module aliases when they improve readability:
@@ -70,5 +77,5 @@ description: Create, modify, or debug FreeCAD macros in this repository's `macro
   ```bash
   python3 -m py_compile macros/YourMacro.FCMacro
   ```
-- If the FreeCAD MCP tools are available and behavior needs validation, use a minimal scratch document or `execute_code` snippet to verify assumptions instead of guessing.
+- If the FreeCAD MCP tools are available and behavior needs validation, prefer a single minimal scratch document or one tightly scoped `execute_code` check instead of multiple exploratory calls.
 - In the final response, mention which Context7 query and which local wiki pages informed the change whenever they materially affected the implementation.

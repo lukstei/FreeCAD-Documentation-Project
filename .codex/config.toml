@@ -1,6 +1,6 @@
 [mcp_servers.freecad]
 command = "uvx"
-args = ["freecad-mcp"]
+args = ["freecad-mcp", "--only-text-feedback"]
 enabled = true
 startup_timeout_sec = 20
 
